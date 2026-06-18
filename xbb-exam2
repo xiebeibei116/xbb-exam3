@@ -1,0 +1,35 @@
+#!/bin/bash
+# Name: xiebeibei
+# ID:23310116
+# Script name: xbb-exam2
+# Function: Verify student ID and English major name, output useradd command
+# Create time: 2026-06-18
+
+clear
+# Loop to check student ID format
+while true;do
+    echo "Please input student ID:"
+    read -r stu_id
+    if [[ $stu_id =~ ^[0-9]{8}$ || $stu_id =~ ^Z[0-9]{8}$ ]];then
+       break
+    else
+       echo "ID format error! Example: 23310116 /Z23310116"
+    fi
+done
+
+# Loop to check major name
+while true;do
+    echo "Please input major name (only letters):"
+    read major
+    if [[ $major =~ ^[a-zA-Z]+$ ]];then
+       break
+    else
+       echo "Major only allows English letters, input again"
+    fi
+done
+
+echo "Mock create user command: useradd -g ${major} ${stu_id}"
+date
+echo "Time T3,press any key to exit"
+read -r -n1
+exit 0
