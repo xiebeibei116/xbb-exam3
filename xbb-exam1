@@ -1,0 +1,36 @@
+# Name: xiebeibei
+# ID: 23310116
+# Script:xbb-exam1
+# Function: Create coconut-N.MP3 files, auto clean when interrupt
+# Date: 2026-06-18
+fruit="coconut"
+create_files=()
+clean(){
+     for f in "${create_files[@]}";do
+	[ -f "$f" ] && rm -f "$f"
+     done
+     echo "Clean all created files, press any key to exit"
+     read -n1
+     exit 1
+}
+trap clean SIGINT SIGTERM EXIT
+if [ $# -ne 1 ];then
+   echo "Error: Must input exactly one positive integer!"
+   read -n1
+   exit 1
+fi
+n=$1
+echo "xiebeibei will create n files"
+for ((i=1;i<=n;i++));do
+    fname="${fruit}-${i}.MP3"
+    if [ ! -f "$fname" ];then
+        touch "$fname"
+        create_files+=("$fname")
+    fi
+done
+echo "xiebeibei fin"
+ls coconut*.MP3
+date
+echo "Press any key to exit program"
+read -n1
+exit 0 	
